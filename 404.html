@@ -6,9 +6,24 @@
     <link rel="canonical" href="https://yingwei.io/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
-      // Old Jekyll paths → their new homes on yingwei.io; anything else goes to the homepage.
+      // Redirect moved ZenCompute project pages (preserving subpaths/query/hash)
+      // and old Jekyll paths → their new homes on yingwei.io.
       (function () {
-        var p = location.pathname.replace(/\/+$/, "").toLowerCase();
+        var raw = location.pathname;
+        var lower = raw.toLowerCase();
+        var movedProjects = [
+          ["/zenattention", "https://zencompute.github.io/ZenAttention"],
+          ["/zenmargin", "https://zencompute.github.io/ZenMargin"],
+        ];
+        for (var j = 0; j < movedProjects.length; j++) {
+          var prefix = movedProjects[j][0];
+          if (lower === prefix || lower.indexOf(prefix + "/") === 0) {
+            var rest = raw.slice(prefix.length) || "/";
+            location.replace(movedProjects[j][1] + rest + location.search + location.hash);
+            return;
+          }
+        }
+        var p = lower.replace(/\/+$/, "");
         var map = [
           [/^\/publications/, "/research"],
           [/^\/projects/, "/projects"],
@@ -27,6 +42,6 @@
     <meta http-equiv="refresh" content="1; url=https://yingwei.io/" />
   </head>
   <body style="font: 15px/1.6 system-ui, sans-serif; padding: 48px 24px">
-    <p>This site has moved to <a href="https://yingwei.io/">yingwei.io</a>.</p>
+    <p>This site has moved to <a href="https://yingwei.io/">yingwei.io</a> (ZenCompute project pages moved to <a href="https://zencompute.github.io/ZenAttention/">zencompute.github.io</a>).</p>
   </body>
 </html>
